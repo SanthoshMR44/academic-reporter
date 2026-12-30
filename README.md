@@ -52,7 +52,7 @@ Academic Reporter/
 │   └── register.html             # Registration page
 ├── netlify/
 │   └── functions/
-│       └── api.js                # Netlify Function handler wrapping Express via serverless-http
+│       └── api.mjs               # Netlify Function v2 handler (Web Request/Response + serverless-http)
 ├── scripts/
 │   └── check-build.js            # Build verification (catalog JSON, question bank, JS syntax, config)
 ├── test/

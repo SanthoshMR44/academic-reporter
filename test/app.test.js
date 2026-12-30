@@ -3,7 +3,6 @@ const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
 const { createApp, resolveSessionSecret } = require("../backend/app");
 const { createStorage } = require("../backend/utils/storage");
-const netlifyFn = require("../netlify/functions/api");
 
 function createMockBlobStoreFactory() {
   const stores = new Map();
@@ -369,41 +368,49 @@ describe("Cross-container Blobs persistence, isolation, exams, resume, analytics
   });
 });
 
-describe("Netlify Function handler", () => {
-  it("normalizes function paths and serves catalog APIs", async () => {
+describe("Netlify Function v2 handler", () => {
+  it("normalizes function paths, preserves cookies, and serves catalog APIs", async () => {
     const prevSecret = process.env.SESSION_SECRET;
     const prevDev = process.env.NETLIFY_DEV;
     process.env.SESSION_SECRET = "test-netlify-function-secret-value-1234567890";
     process.env.NETLIFY_DEV = "true";
     try {
-      const healthRes = await netlifyFn.handler({
-        httpMethod: "GET",
-        path: "/.netlify/functions/api/health",
-        headers: { host: "example.netlify.app", "x-forwarded-proto": "https" },
-        queryStringParameters: {}
-      }, {});
-      assert.equal(healthRes.statusCode, 200);
-      const healthBody = JSON.parse(healthRes.body);
+      const { default: handler } = await import("../netlify/functions/api.mjs");
+
+      const healthRes = await handler(
+        new Request("https://example.netlify.app/.netlify/functions/api/health"),
+        { ip: "203.0.113.10" }
+      );
+      assert.equal(healthRes.status, 200);
+      const healthBody = await healthRes.json();
       assert.equal(healthBody.status, "ok");
 
-      const subjectsRes = await netlifyFn.handler({
-        httpMethod: "GET",
-        path: "/api/subjects",
-        headers: { host: "example.netlify.app", "x-forwarded-proto": "https" },
-        queryStringParameters: { scheme: "2022", semester: "5" }
-      }, {});
-      assert.equal(subjectsRes.statusCode, 200);
-      const subjects = JSON.parse(subjectsRes.body);
+      const subjectsRes = await handler(
+        new Request("https://example.netlify.app/api/subjects?scheme=2022&semester=5"),
+        { ip: "203.0.113.10" }
+      );
+      assert.equal(subjectsRes.status, 200);
+      const subjects = await subjectsRes.json();
       assert.equal(subjects.length, 1);
       assert.equal(subjects[0].id, "sub-22-cse-5-dbms");
 
-      const protectedRes = await netlifyFn.handler({
-        httpMethod: "GET",
-        path: "/.netlify/functions/api/students/profile",
-        headers: { host: "example.netlify.app", "x-forwarded-proto": "https" },
-        queryStringParameters: {}
-      }, {});
-      assert.equal(protectedRes.statusCode, 401);
+      const protectedRes = await handler(
+        new Request("https://example.netlify.app/.netlify/functions/api/students/profile"),
+        { ip: "203.0.113.10" }
+      );
+      assert.equal(protectedRes.status, 401);
+
+      const logoutRes = await handler(
+        new Request("https://example.netlify.app/api/auth/logout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}"
+        }),
+        { ip: "203.0.113.10" }
+      );
+      assert.equal(logoutRes.status, 200);
+      const setCookies = logoutRes.headers.getSetCookie();
+      assert.ok(setCookies.some(c => c.startsWith("ar.sid=")), "Expected ar.sid clear cookie");
     } finally {
       if (prevSecret === undefined) delete process.env.SESSION_SECRET;
       else process.env.SESSION_SECRET = prevSecret;

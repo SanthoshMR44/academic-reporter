@@ -91,7 +91,7 @@ function main() {
     "backend/routes/academics.js",
     "backend/routes/exams.js",
     "backend/routes/students.js",
-    "netlify/functions/api.js",
+    "netlify/functions/api.mjs",
     "frontend/js/app.js",
     "frontend/js/auth-page.js"
   ];
