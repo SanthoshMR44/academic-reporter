@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Academic Reporter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/print.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="appLoading" class="app-loading"><span></span></div>
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">A</span><span>Academic Reporter</span></a>
+    <nav id="mainNav"></nav>
+    <div class="sidebar-footer"><div class="storage-dot"></div><span id="workspaceStatus">Workspace ready</span></div>
+  </aside>
+  <main class="main-shell">
+    <header class="topbar">
+      <button id="menuButton" class="icon-btn mobile-menu" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="breadcrumb"><span id="pageKicker">Workspace</span><strong id="pageTitle">Dashboard</strong></div>
+      <div class="top-actions">
+        <button id="notificationBtn" class="icon-btn" type="button" title="Notifications" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><span id="notificationDot" class="notification-dot" hidden></span></button>
+        <div id="notificationPanel" class="notification-panel card" hidden role="region" aria-label="Workspace notifications"></div>
+        <button id="profileMenu" class="profile-button" type="button"><span id="avatar">S</span><span class="profile-copy"><strong id="topName">Student</strong><small id="topMeta">Student account</small></span><i data-lucide="chevron-down"></i></button>
+      </div>
+    </header>
+    <div id="content" class="content"></div>
+  </main>
+  <div id="toastRegion" class="toast-region"></div>
+  <script src="/js/app.js?v=4"></script>
+</body>
+</html>

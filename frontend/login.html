@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in | Academic Reporter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/auth.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-visual">
+      <a class="brand" href="/"><span class="brand-mark">A</span><span>Academic Reporter</span></a>
+      <div class="visual-copy">
+        <span class="eyebrow">LEARN SMARTER</span>
+        <h1>Turn your academic journey into measurable progress.</h1>
+        <p>Structured learning, performance insights and placement preparation in one focused workspace.</p>
+        <div class="mini-stats"><div><strong>8</strong><span>Semesters</span></div><div><strong>Live</strong><span>Analytics</span></div><div><strong>1:1</strong><span>Progress view</span></div></div>
+      </div>
+    </section>
+    <section class="auth-panel">
+      <form id="loginForm" class="auth-card" action="/api/auth/login" method="post">
+        <div class="auth-heading"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your account</h2><p>Continue learning from where you left off.</p></div>
+        <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+        <div id="authError" class="form-message" role="alert"></div>
+        <button class="primary-btn" type="submit">Sign in <i data-lucide="arrow-right"></i></button>
+        <p class="auth-switch">New to Academic Reporter? <a href="/register.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="/js/auth-page.js?v=2"></script>
+</body>
+</html>

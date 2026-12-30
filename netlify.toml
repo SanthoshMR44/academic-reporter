@@ -1,0 +1,76 @@
+[build]
+  command = "npm run build"
+  publish = "frontend"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # Bundle only public, read-only catalog JSON files.
+  # Never include private student JSON files (users, results, resumes, progress, marks, attendance).
+  included_files = [
+    "data/branches.json",
+    "data/schemes.json",
+    "data/semesters.json",
+    "data/subjects.json",
+    "data/notes.json",
+    "data/questions.json",
+    "data/skills.json",
+    "data/weekly-stages.json",
+    "data/placements.json",
+    "data/internships.json"
+  ]
+
+# Proxy all API requests to the Express Netlify Function on the same origin.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Clean auth URLs.
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/register.html"
+  status = 200
+
+# SPA fallback so direct navigation and page refresh never return 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers for static assets and HTML pages.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[dev]
+  publish = "frontend"
+  functions = "netlify/functions"
+  targetPort = 3000
+  port = 8888
+  autoLaunch = false

@@ -1,0 +1,10 @@
+[
+  {"id":"apt-1","category":"Aptitude","title":"Quantitative Aptitude","description":"Practice percentages, ratios, time-work and number systems.","level":"Practice"},
+  {"id":"apt-2","category":"Aptitude","title":"Logical Reasoning","description":"Solve puzzles, series, arrangements and data interpretation.","level":"Practice"},
+  {"id":"tech-1","category":"Technical Interview","title":"Data Structures","description":"Revise arrays, stacks, queues, trees, graphs and complexity.","level":"Core"},
+  {"id":"tech-2","category":"Technical Interview","title":"DBMS and SQL","description":"Prepare joins, normalization, transactions and indexing.","level":"Core"},
+  {"id":"coding-1","category":"Coding Practice","title":"Problem-solving basics","description":"Use local coding exercises and your preferred compiler.","level":"Beginner"},
+  {"id":"apt-3","category":"Aptitude","title":"Verbal Ability","description":"Practice vocabulary, grammar, reading comprehension and sentence correction.","level":"Practice"},
+  {"id":"tech-3","category":"Technical Interview","title":"Operating Systems and Networks","description":"Review processes, memory, networking layers and common protocols.","level":"Core"},
+  {"id":"coding-2","category":"Coding Practice","title":"Programming fundamentals","description":"Practice loops, arrays, strings and basic problem solving using the local MCQ bank.","level":"Beginner"}
+]

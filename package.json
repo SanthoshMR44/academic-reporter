@@ -1,0 +1,25 @@
+{
+  "name": "academic-reporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Integrated academic learning and placement preparation platform",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node scripts/check-build.js",
+    "test": "node --test",
+    "netlify:dev": "netlify dev",
+    "deploy:check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "serverless-http": "^4.0.0"
+  }
+}
