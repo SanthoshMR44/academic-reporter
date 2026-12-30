@@ -1,4 +1,8 @@
 import serverless from "serverless-http";
+import "express";
+import "express-session";
+import "bcryptjs";
+import "@netlify/blobs";
 import appModule from "../../backend/app.js";
 
 const { createApp } = appModule;
